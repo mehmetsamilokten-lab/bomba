@@ -246,6 +246,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#3a4a22 0,#1f2414 35%,#16130
 .en-st{display:flex;flex-direction:column;gap:2px;padding:14px 10px;border-radius:14px;background:#ffffff0c;border:1px solid #ffffff1c}.en-st b{font:400 26px Bungee,sans-serif;color:#fff}.en-st span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9aa6d4}.en.l .en-st span{color:#d8a59a}
 .en-act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(100%,560px)}.en-act .en-go{flex:1.3;margin:0;width:auto}.en-sec{flex:1;min-height:56px;font:600 17px Rubik,sans-serif;border-radius:14px;background:#ffffff14;color:#fff;border:1px solid #ffffff2a}
 .en-wait{display:flex;align-items:center;gap:10px;color:#c9d1f2}.en-dot{width:10px;height:10px;border-radius:50%;background:#ffcc00;animation:pulse 1.2s infinite}
+#verw{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9100;background:#ffd54f;color:#1d1a14;border-radius:14px;padding:12px 16px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:92vw;text-align:center}
 #micbar{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:9000;background:#e53935;color:#fff;border:0;border-radius:999px;padding:14px 22px;font:700 17px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:micp 1.6s infinite;cursor:pointer;max-width:92vw}
 #micbar u{text-decoration:underline}@keyframes micp{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 #michelp{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
@@ -519,9 +520,9 @@ function vrStart(){if(VR.on||!ac||!stream)return;try{VR.src=ac.createMediaStream
 function vrPlay(r,b64){try{if(phase==='game'&&S&&S.open&&st.role==='sagir')return;if(!ac)return;const b=atob(b64),n=b.length,ab=ac.createBuffer(1,n,8000),ch=ab.getChannelData(0);for(let i=0;i<n;i++)ch[i]=mu.dec[b.charCodeAt(i)];
   let o=VR.out[r];if(!o){const g=ac.createGain();const an=ac.createAnalyser();an.fftSize=256;g.connect(an);g.connect(ac.destination);o=VR.out[r]={g};ans[r]=an}
   const sN=ac.createBufferSource();sN.buffer=ab;sN.connect(o.g);const t0=ac.currentTime;let t=VR.next[r]||0;if(t<t0+.05||t>t0+1.2)t=t0+.18;sN.start(t);VR.next[r]=t+ab.duration}catch(e){}}
-function peerUp(r,c){if(c.relay)streamP.then(()=>vrStart());c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0}});c.send({t:'rdy',r:st.role,v:!!ready[st.role]});if(phase==='game'&&S&&!S.over)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'game',s:S});else if(st.role==='kor'&&phase==='lobby'&&!REJ)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'lobby'})}
+function peerUp(r,c){if(c.relay)streamP.then(()=>vrStart());c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0},v:APPV});c.send({t:'rdy',r:st.role,v:!!ready[st.role]});if(phase==='game'&&S&&!S.over)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'game',s:S});else if(st.role==='kor'&&phase==='lobby'&&!REJ)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'lobby'})}
 function reg(c){const r=roleOf(c.peer);
-  c.on('open',()=>{const wasRelay=conns[r]&&conns[r].relay;conns[r]=c;if(wasRelay){c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0}});if(ORDER.indexOf(st.role)>ORDER.indexOf(r))streamP.then(sm=>{if(peer&&c.open&&sm)hear(peer.call(c.peer,sm))});if(phase==='lobby')lobby();return}c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0}});c.send({t:'rdy',r:st.role,v:!!ready[st.role]});if(ORDER.indexOf(st.role)>ORDER.indexOf(r))streamP.then(sm=>{if(peer&&c.open&&sm)hear(peer.call(c.peer,sm))});if(phase==='lobby')lobby();if(phase==='game'&&S&&!S.over)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'game',s:S});else if(st.role==='kor'&&phase==='lobby'&&!REJ)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'lobby'})});
+  c.on('open',()=>{const wasRelay=conns[r]&&conns[r].relay;conns[r]=c;if(wasRelay){c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0},v:APPV});if(ORDER.indexOf(st.role)>ORDER.indexOf(r))streamP.then(sm=>{if(peer&&c.open&&sm)hear(peer.call(c.peer,sm))});if(phase==='lobby')lobby();return}c.send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0},v:APPV});c.send({t:'rdy',r:st.role,v:!!ready[st.role]});if(ORDER.indexOf(st.role)>ORDER.indexOf(r))streamP.then(sm=>{if(peer&&c.open&&sm)hear(peer.call(c.peer,sm))});if(phase==='lobby')lobby();if(phase==='game'&&S&&!S.over)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'game',s:S});else if(st.role==='kor'&&phase==='lobby'&&!REJ)c.send({t:'round',n:st.round,sd:st.sd||0,ph:'lobby'})});
   c.on('data',onData);c.on('close',()=>{if(conns[r]===c){delete conns[r];if(RL.seen[r]&&Date.now()-RL.seen[r]<9000){conns[r]={relay:true,open:true,peer:pid(r),send:m=>rlPub({to:r,m})}}}if(phase==='lobby')lobby()})}
 let joined=false,selfMute=false,ready={},swapReq=null,myReq=null;const chatLog=[];
 function micDev(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
@@ -609,8 +610,8 @@ function lobby(){
 function onData(m){
   if(m.t==='rdy'){ready[String(m.r)]=!!m.v;if(phase==='lobby')lobby()}
   else if(m.t==='go'){ORDER.forEach(r=>ready[r]=false);st.round=m.n;st.sd=m.sd||0;save();play()}
-  else if(m.t==='st'&&phase==='game'){S=m.s;draw()}
-  else if(m.t==='round'){if(m.ph==='game'&&m.s){if(phase==='game'&&st.role==='kor'&&!REJ)return;const was=phase==='game'&&st.round===m.n;st.round=m.n;st.sd=m.sd||0;save();if(!was)play();S=m.s;REJ=false;draw();if(!was)hitText('↻ Oyuna geri döndün')}else if(phase==='lobby'){st.round=m.n;st.sd=m.sd||0;save();lobby()}}
+  else if(m.t==='st'&&phase==='game'){if(m.s&&m.s.rn!=null&&(m.s.rn!==st.round||(m.s.sd||0)!==(st.sd||0))){st.round=m.s.rn;st.sd=m.s.sd||0;save();play();S=m.s;draw();hitText('↻ Bomba eşitlendi');return}S=m.s;draw()}
+  else if(m.t==='round'){if(m.ph==='game'&&m.s){if(phase==='game'&&st.role==='kor'&&!REJ)return;const was=phase==='game'&&st.round===m.n&&(st.sd||0)===(m.sd||0);st.round=m.n;st.sd=m.sd||0;save();if(!was)play();S=m.s;REJ=false;draw();if(!was)hitText('↻ Oyuna geri döndün')}else if(phase==='lobby'){st.round=m.n;st.sd=m.sd||0;save();lobby()}}
   else if(m.t==='stx'){STX[m.r]=m.x;if(phase==='end')renderSum()}
   else if(m.t==='lobby'){st.round=m.n;st.sd=m.sd||0;save();lobby()}
   else if(m.t==='h'){heads[m.r]={y:m.y,p:m.p}}
@@ -618,7 +619,7 @@ function onData(m){
   else if(m.t==='swq'){swapReq={f:m.f,nm:String(m.nm||'').slice(0,16)};beep(660,.1,'sine',.1);if(phase==='lobby')lobby()}
   else if(m.t==='swa'){if(myReq)switchRole(myReq)}
   else if(m.t==='swn'){myReq=null;const i=document.getElementById('linfo');if(i)i.textContent='Takas isteği reddedildi.'}
-  else if(m.t==='hi'){profiles[m.r]={n:m.n,c:m.c||{fur:0,hat:0}};seen(m.n,m.r);if(phase==='lobby')lobby();else if(phase==='game'&&fxHook.redress)fxHook.redress(m.r)}
+  else if(m.t==='hi'){profiles[m.r]={n:m.n,c:m.c||{fur:0,hat:0},v:m.v};setTimeout(verWarn,300);seen(m.n,m.r);if(phase==='lobby')lobby();else if(phase==='game'&&fxHook.redress)fxHook.redress(m.r)}
   else if(m.t==='throw'&&phase==='game'){fxHook.throw&&fxHook.throw(m.f,m.to,m.i)}
   else if(m.t==='slap'&&phase==='game'){fxHook.slap&&fxHook.slap(m.f,m.to)}
   else if(m.t==='room'&&phase==='game'){fxHook.room&&fxHook.room(String(m.k),Array.isArray(m.x)?m.x.slice(0,3).map(Number):undefined)}
@@ -741,7 +742,7 @@ function doAct(t,i){
 }
 function play(){
   phase='game';LIVE.set();ST={th:0,sl:0,pf:0,cay:0,bs:0,bm:0,sg:0,tk:0,hit:{}};STX={};clearInterval(stT);stT=setInterval(()=>{if(phase!=='game'){clearInterval(stT);return}try{if(!ownAn&&ac&&stream&&stream.getAudioTracks().length){ownAn=ac.createAnalyser();ownAn.fftSize=256;ac.createMediaStreamSource(stream).connect(ownAn)}if(ownAn&&!selfMute&&stream.getAudioTracks()[0].enabled){const d=new Uint8Array(ownAn.fftSize);ownAn.getByteTimeDomainData(d);let m=0;for(const x of d)m=Math.max(m,Math.abs(x-128));if(m>14)ST.tk+=.5}}catch(e){}},500);draw._k=(draw._k||0)+1;draw._p=null;SFX.init();SFX.ambient(true);endT=0;applyAudio();b=gen();
-  S={open:false,uc:0,pr:0,cz:0,czd:.025,al:0,cut:[],sl:[0,0,0,0],calc:'',cst:0,ys:0,yp:0,ds:0,bf:0,kq:0,pi:0,bp:'000000000',sw:[0,0,0,0],mz:b.mS,od:[0,0,0,0],ks:0,done:[...Array(NAMES.length).keys()].filter(i=>!b.act.includes(i)),strikes:0,left:b.time,over:null};
+  S={open:false,uc:0,pr:0,cz:0,czd:.025,al:0,cut:[],sl:[0,0,0,0],calc:'',cst:0,ys:0,yp:0,ds:0,bf:0,kq:0,pi:0,bp:'000000000',sw:[0,0,0,0],mz:b.mS,od:[0,0,0,0],ks:0,done:[...Array(NAMES.length).keys()].filter(i=>!b.act.includes(i)),strikes:0,left:b.time,over:null,rn:st.round,sd:st.sd||0};if(st.role==='kor')setTimeout(()=>{if(phase==='game'&&S&&!S.over)send({t:'st',s:S})},1500);
   const role=st.role,head=`<div class="bar"><div>${MKc(role)}<b>${esc(st.name||RN[role])}</b> · oda ${esc(key())} · ${st.round?'tur '+st.round:'🎓 eğitim'}</div>${role==='kor'?'':`<div class="timer" id="t"></div>`}</div>`;
   app.className='wrap g3';
   if(role==='dilsiz'){
@@ -798,7 +799,7 @@ function renderSum(){const el=document.getElementById('ensum');if(!el||!S||!b)re
   const cards=ORDER.map(r=>`<div class="en-pc"><div class="en-pf">${MKc(r)}<div><b>${nm(r)}</b><small>${esc(RN[r])}${STX[r]?'':' · bekleniyor…'}</small></div></div>${bad[r].join('')||'<span class="aw dim"><i>🙂</i><b>Sakin Maymun</b><em>bu tur sessizdi</em></span>'}</div>`).join('');
   el.innerHTML=`${tl?`<h3>Zaman çizelgesi</h3><div class="en-tl">${tl}</div>`:''}${mom.length?`<h3>Turun anları</h3><ul class="en-mom">${mom.map(x=>'<li>'+x+'</li>').join('')}</ul>`:''}<h3>Ödüller</h3><div class="en-pcs">${cards}</div>`}
 function endView(){
-  clearInterval(timer);phase='end';applyAudio();const win=S.over.win;
+  if(!S||!S.over)return;clearInterval(timer);phase='end';applyAudio();const win=S.over.win;
   SFX.init();SFX.deaf(false);SFX.ambient(false);if(win)SFX.win();else SFX.boom();app.classList.remove('danger');
   app.className='wrap';const solved=S.done.filter(i=>b.act.includes(i)).length,lft=Math.max(0,S.left),bk=ORDER.reduce((a,r)=>a+(BKS[r]||0),0);
   const stat=(n,l)=>`<div class="en-st"><b>${n}</b><span>${l}</span></div>`;
@@ -831,10 +832,11 @@ const SPSVG=(k,r,col)=>{const ey=r==='kor'?'<rect x="20" y="40" width="60" heigh
   const eyes=k===2&&r!=='kor'?'<circle cx="40" cy="46" r="5" fill="#5ff"/><circle cx="60" cy="46" r="5" fill="#5ff"/><rect x="40" y="57" width="20" height="4" fill="#5ff"/>':k===4&&r!=='kor'?'<circle cx="32" cy="32" r="6" fill="#fff"/><circle cx="68" cy="32" r="6" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#111"/><circle cx="68" cy="32" r="3" fill="#111"/>':ey;
   return`<svg class="mk" viewBox="0 0 100 100" aria-hidden="true">${body}${k===4&&r!=='kor'?'':''}${eyes}${ac}`};
 const MKc=(r,c=cosOf(r))=>(false?SPSVG(c.sp,r,!(c.fur||0)&&DEFC[c.sp]?DEFC[c.sp]:'#'+FURS[c.fur||0][0].toString(16).padStart(6,'0'))+HSVG[c.hat||0]+'</svg>':MK(r).replace(/#8a5a33/g,'#'+FURS[c.fur||0][0].toString(16).padStart(6,'0')).replace('</svg>',HSVG[c.hat||0]+'</svg>'));
+const APPV='umb-v30';function verWarn(){const bad=ORDER.filter(r=>r!==st.role&&profiles[r]&&profiles[r].v!==APPV&&(conns[r]&&conns[r].open));let w=document.getElementById('verw');if(!bad.length){if(w)w.remove();return}if(!w){w=document.createElement('div');w.id='verw';document.body.appendChild(w)}w.innerHTML='⚠️ <b>'+bad.map(r=>esc(nmOf(r)||RN[r])).join(', ')+'</b> oyunun eski sürümünü açmış; bombalar farklı çıkar. Sayfayı yenilesin (Cmd+Shift+R) ya da uygulamayı kapatıp açsın.'}
 const nmOf=r=>r===st.role?st.name:profiles[r]&&profiles[r].n;
 const hist=()=>{try{return JSON.parse(localStorage.getItem('bomba_hist')||'{}')}catch(e){return{}}},saveHist=h=>{try{localStorage.setItem('bomba_hist',JSON.stringify(h))}catch(e){}};
 function seen(n,r,res){if(!n)return;const h=hist(),e=h[n]||(h[n]={games:0,wins:0,roles:{}});e.last=Date.now();if(res){e.games++;if(res==='w')e.wins++;e.roles[r]=(e.roles[r]||0)+1}saveHist(h)}
-const sendHi=()=>send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0}});
+const sendHi=()=>send({t:'hi',r:st.role,n:st.name||'',c:st.cos||{fur:0,hat:0},v:APPV});
 function playersView(){const prev=phase;phase='players';const h=hist(),now=Date.now(),act=new Set(Object.keys(conns).filter(r=>conns[r].open).map(nmOf).filter(Boolean)),ago=t=>{const m=(now-t)/60000;return m<1?'az önce':m<60?Math.round(m)+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'};
   const rows=Object.entries(h).sort((a,b)=>b[1].last-a[1].last);
   app.innerHTML=`<div class="bar"><h1 style="margin:0">Oyuncular</h1><button id="back">‹ Geri</button></div>
